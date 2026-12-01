@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GYM PRO | جيم برو — نظام إدارة الجيمات والأندية الرياضية في مصر</title>
 <meta name="description" content="نظام واحد يدير جيمك كله: أعضاء، اشتراكات، حضور بالـ QR والبصمة، مدفوعات، مدربين، تقارير وإيرادات. جرّب مجانًا 14 يومًا بدون بطاقة بنكية.">
+<meta name="theme-color" content="#0A0F0D">
+<link rel="canonical" href="https://gym-pro-ahmed-9393.vercel.app/">
+<meta property="og:title" content="GYM PRO | جيم برو — نظام إدارة الجيمات والأندية الرياضية في مصر">
+<meta property="og:description" content="نظام واحد يدير جيمك كله: أعضاء، اشتراكات، حضور بالـ QR والبصمة، مدفوعات، مدربين، تقارير وإيرادات. جرّب مجانًا 14 يومًا بدون بطاقة بنكية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gym-pro-ahmed-9393.vercel.app/">
+<meta property="og:image" content="https://gym-pro-ahmed-9393.vercel.app/favicon.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GYM PRO | جيم برو — نظام إدارة الجيمات والأندية الرياضية في مصر">
+<meta name="twitter:description" content="نظام واحد يدير جيمك كله: أعضاء، اشتراكات، حضور بالـ QR والبصمة، مدفوعات، مدربين، تقارير وإيرادات. جرّب مجانًا 14 يومًا بدون بطاقة بنكية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C6FF3E'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='900' fill='%230A0F0D'%3EG%3C/text%3E%3C/svg%3E">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#features">تخطَّ إلى المميزات</a>
@@ -31,7 +41,6 @@
       <a href="#faq">الأسئلة الشائعة</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-ghost" href="#trial">تسجيل الدخول</a>
       <a class="btn btn-primary" href="#trial">جرّب مجانًا 14 يوم</a>
       <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">☰</button>
     </div>
@@ -155,13 +164,14 @@
       <div class="dash-body">
         <div class="dash-chart-wrap">
           <div class="chart-head"><b id="chartTitle">الأعضاء الجدد — آخر 7 أيام</b><span id="chartValue">+184 عضو هذا الأسبوع</span></div>
-          <canvas id="dashChart" width="640" height="260" aria-label="رسم بياني للأداء" role="img"></canvas>
+          <canvas id="dashChart" width="640" height="260" aria-label="رسم بياني للأداء" aria-describedby="chartSummary" role="img"></canvas>
+          <p class="visually-hidden" id="chartSummary" aria-live="polite"></p>
           <div class="chart-legend"><span><i class="lg-volt"></i> هذا الأسبوع</span><span><i class="lg-grey"></i> الأسبوع الماضي</span></div>
         </div>
 
         <div class="dash-side">
           <label class="search-label" for="memberSearch">ابحث عن عضو</label>
-          <input id="memberSearch" type="search" placeholder="مثال: أحمد، سارة، 0100…" autocomplete="off">
+          <input id="memberSearch" type="search" placeholder="مثال: أحمد، سارة، ذهبي" autocomplete="off">
           <ul class="member-list" id="memberList"></ul>
           <p class="member-count" id="memberCount" aria-live="polite"></p>
           <p class="dash-note">💡 جرّب تكتب «سارة» أو «منتهي» أو «ذهبي» — الفلترة شغالة فورًا.</p>
@@ -223,6 +233,7 @@
         <figure class="slide"><blockquote>«عندي 3 فروع، وكنت بتابعهم بالتليفون. دلوقتي بشوف كل فرع من موبايلي، وأعرف مين بيحقق ومين محتاج متابعة.»</blockquote><figcaption><span class="avatar">ع</span><div><b>أ. عمر الشريف</b><small>Power House — الجيزة • ★★★★★</small></div></figcaption></figure>
       </div>
       <div class="slider-controls">
+        <button id="pauseSlide" aria-label="إيقاف التشغيل التلقائي" aria-pressed="false">⏸</button>
         <button id="prevSlide" aria-label="الرأي السابق">‹</button>
         <div class="dots" id="dots" role="tablist" aria-label="اختر رأيًا"></div>
         <button id="nextSlide" aria-label="الرأي التالي">›</button>
@@ -249,7 +260,7 @@
   <div class="cta-box reveal">
     <div class="cta-copy">
       <h2>جرّب جيم برو مجانًا 14 يوم</h2>
-      <p>املأ البيانات، وهنبعتلك رابط حسابك وخطوات الإعداد في أقل من 5 دقائق. من غير بطاقة بنكية، ومن غير التزام.</p>
+      <p>اضغط إرسال وهنفتح لك واتساب برسالة جاهزة — ابعتها وهنفعّل حسابك. من غير بطاقة بنكية، ومن غير التزام.</p>
       <ul class="cta-list"><li>✓ كل مميزات الاحترافية</li><li>✓ نقل بياناتك مجانًا</li><li>✓ دعم عربي سريع</li></ul>
     </div>
     <form id="trialForm" class="trial-form" novalidate>
@@ -265,7 +276,8 @@
       <p class="form-note">بالضغط على الزر، أنت توافق على شروط الاستخدام وسياسة الخصوصية.</p>
       <div class="form-success" id="formSuccess" role="status" hidden>
         <strong>🎉 تمام يا بطل! طلبك وصل.</strong>
-        <p id="successText">هنبعتلك رابط حسابك على واتساب وإيميلك خلال دقائق.</p>
+        <p id="successText">فتحنا لك واتساب برسالة جاهزة — ابعتها وهنفعّل حسابك.</p>
+        <a id="whatsappTrialBtn" class="btn btn-primary btn-block" href="#" target="_blank" rel="noopener">إرسال عبر واتساب ←</a>
         <button type="button" class="btn btn-ghost" id="resetForm">تسجيل جيم تاني</button>
       </div>
     </form>

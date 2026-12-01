@@ -80,11 +80,15 @@
     revenue:     { title: 'الإيراد اليومي (جنيه) — آخر 7 أيام', value: '18,450 ج اليوم', cur: [12400, 15800, 13900, 17200, 16100, 19800, 18450], prev: [9800, 11200, 10500, 12800, 11900, 14200, 13100] }
   };
   var canvas = $('#dashChart');
+  var chartSummary = $('#chartSummary');
+  var currentTabKey = 'members';
   function drawChart(key) {
     if (!canvas || !canvas.getContext) return;
     var d = chartData[key] || chartData.members;
+    currentTabKey = key in chartData ? key : 'members';
     $('#chartTitle').textContent = d.title;
     $('#chartValue').textContent = d.value;
+    if (chartSummary) chartSummary.textContent = d.title + ': ' + d.value + ' — القيم: ' + d.cur.join('، ');
     var ctx = canvas.getContext('2d');
     var W = canvas.width, H = canvas.height, pad = 34;
     ctx.clearRect(0, 0, W, H);
@@ -112,12 +116,31 @@
   }
   drawChart('members');
 
+  /* Debounced resize: redraw the currently active tab's chart. */
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { drawChart(currentTabKey); }, 200);
+  });
+
   $$('.tab').forEach(function (tab) {
     tab.addEventListener('click', function () {
       $$('.tab').forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
       drawChart(tab.getAttribute('data-tab'));
+    });
+    /* Arrow keys (RTL: ArrowLeft = next tab, ArrowRight = previous tab). */
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var tabs = $$('.tab');
+      var idx = tabs.indexOf(tab);
+      var nextIdx = e.key === 'ArrowLeft'
+        ? (idx + 1) % tabs.length
+        : (idx - 1 + tabs.length) % tabs.length;
+      tabs[nextIdx].focus();
+      tabs[nextIdx].click();
     });
   });
 
@@ -135,6 +158,10 @@
     { name: 'يوسف خالد', detail: 'باقة ذهبية • فرع المعادي', status: 'نشط', cls: 'ok' }
   ];
   var listEl = $('#memberList'), countEl = $('#memberCount'), searchEl = $('#memberSearch');
+  /* Escape user-controlled text before it is interpolated into innerHTML. */
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
   function renderMembers(q) {
     if (!listEl) return;
     q = (q || '').trim();
@@ -142,8 +169,8 @@
       return !q || m.name.indexOf(q) !== -1 || m.detail.indexOf(q) !== -1 || m.status.indexOf(q) !== -1;
     });
     listEl.innerHTML = filtered.length ? filtered.map(function (m) {
-      return '<li><span class="avatar">' + m.name.charAt(0) + '</span><div><b>' + m.name + '</b><small>' + m.detail + '</small></div><span class="pill ' + m.cls + '">' + m.status + '</span></li>';
-    }).join('') : '<li>لا توجد نتائج مطابقة لـ «' + q + '» — جرّب اسم أو باقة أو حالة تانية.</li>';
+      return '<li><span class="avatar">' + escapeHtml(m.name.charAt(0)) + '</span><div><b>' + escapeHtml(m.name) + '</b><small>' + escapeHtml(m.detail) + '</small></div><span class="pill ' + escapeHtml(m.cls) + '">' + escapeHtml(m.status) + '</span></li>';
+    }).join('') : '<li>لا توجد نتائج مطابقة لـ «' + escapeHtml(q) + '» — جرّب اسم أو باقة أو حالة تانية.</li>';
     if (countEl) countEl.textContent = 'عرض ' + filtered.length + ' من ' + members.length + ' عضو';
   }
   renderMembers('');
@@ -170,7 +197,8 @@
   if (yearlyBtn) yearlyBtn.addEventListener('click', function () { setBilling(true); });
 
   /* ---------- Testimonial slider ---------- */
-  var slides = $$('.slide'), dotsWrap = $('#dots'), current = 0, timer = null;
+  var slides = $$('.slide'), dotsWrap = $('#dots'), current = 0, timer = null, sliderPaused = false;
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
   function showSlide(i) {
     if (!slides.length) return;
     current = (i + slides.length) % slides.length;
@@ -186,15 +214,29 @@
       dotsWrap.appendChild(b);
     });
     showSlide(0);
-    var prevBtn = $('#prevSlide'), nextBtn = $('#nextSlide');
+    var prevBtn = $('#prevSlide'), nextBtn = $('#nextSlide'), pauseBtn = $('#pauseSlide');
     if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(current - 1); restartAuto(); });
     if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(current + 1); restartAuto(); });
-    function restartAuto() { if (timer) clearInterval(timer); if (!reduceMotion) timer = setInterval(function () { showSlide(current + 1); }, 5000); }
+    function restartAuto() { if (sliderPaused || reduceMotion) return; stopAuto(); timer = setInterval(function () { showSlide(current + 1); }, 5000); }
+    function setPaused(paused) {
+      sliderPaused = paused;
+      if (paused) stopAuto(); else restartAuto();
+      if (pauseBtn) {
+        pauseBtn.textContent = paused ? '▶' : '⏸';
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseBtn.setAttribute('aria-label', paused ? 'استئناف التشغيل التلقائي' : 'إيقاف التشغيل التلقائي');
+      }
+    }
+    if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!sliderPaused); });
     restartAuto();
     var slider = $('#slider');
     if (slider) {
-      slider.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+      slider.addEventListener('mouseenter', function () { stopAuto(); });
       slider.addEventListener('mouseleave', restartAuto);
+      slider.addEventListener('focusin', function () { stopAuto(); });
+      slider.addEventListener('focusout', function (e) {
+        if (!slider.contains(e.relatedTarget)) restartAuto();
+      });
     }
   }
 
@@ -212,13 +254,14 @@
   /* ---------- Trial form validation ---------- */
   var form = $('#trialForm');
   if (form) {
-    var errEl = $('#formError'), successEl = $('#formSuccess'), successText = $('#successText');
+    var errEl = $('#formError'), successEl = $('#formSuccess'), successText = $('#successText'), whatsappBtn = $('#whatsappTrialBtn');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var gym = form.gymName.value.trim();
       var owner = form.ownerName.value.trim();
       var phone = form.phone.value.trim().replace(/[\s-]/g, '');
       var email = form.email.value.trim();
+      var size = form.size ? form.size.value : '';
       var error = '';
       if (gym.length < 2) error = 'من فضلك اكتب اسم الجيم أو النادي.';
       else if (owner.length < 2) error = 'من فضلك اكتب اسمك.';
@@ -235,7 +278,14 @@
         return;
       }
       errEl.hidden = true;
-      if (successText) successText.textContent = 'أهلًا بيك يا ' + owner + ' في ' + gym + '! هنبعتلك رابط حسابك على واتساب (' + phone + ') وإيميلك خلال دقائق.';
+      /* No backend yet: hand the signup to WhatsApp with a prefilled message.
+         No phone number is invented — api.whatsapp.com/send with no phone
+         opens WhatsApp so the visitor picks the recipient themselves. */
+      var waMessage = 'أهلاً، أنا ' + owner + ' من ' + gym + ' (' + size + ')، عايز أفعّل تجربتي المجانية 14 يوم في جيم برو. موبايلي: ' + phone + '، إيميلي: ' + email;
+      var waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waMessage);
+      if (whatsappBtn) whatsappBtn.href = waUrl;
+      window.open(waUrl, '_blank', 'noopener');
+      if (successText) successText.textContent = 'أهلًا بيك يا ' + owner + ' في ' + gym + '! فتحنا لك واتساب برسالة جاهزة — ابعتها وهنفعّل حسابك خلال دقائق.';
       successEl.hidden = false;
       form.querySelector('button[type="submit"]').disabled = true;
       successEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
@@ -243,6 +293,7 @@
     var resetBtn = $('#resetForm');
     if (resetBtn) resetBtn.addEventListener('click', function () {
       form.reset(); successEl.hidden = true;
+      if (whatsappBtn) whatsappBtn.href = '#';
       form.querySelector('button[type="submit"]').disabled = false;
     });
   }
