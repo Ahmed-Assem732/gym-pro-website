@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYM PRO | جيم برو — نظام إدارة الجيمات والأندية الرياضية في مصر</title>
+<meta name="description" content="نظام واحد يدير جيمك كله: أعضاء، اشتراكات، حضور بالـ QR والبصمة، مدفوعات، مدربين، تقارير وإيرادات. جرّب مجانًا 14 يومًا بدون بطاقة بنكية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23C6FF3E'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='900' fill='%230A0F0D'%3EG%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#features">تخطَّ إلى المميزات</a>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="جيم برو — الرئيسية">
+      <span class="logo-mark" aria-hidden="true">G</span>
+      <span class="logo-text">جيم <b>برو</b><small>GYM PRO</small></span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="#features">المميزات</a>
+      <a href="#dashboard">لوحة التحكم</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#testimonials">آراء العملاء</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#trial">تسجيل الدخول</a>
+      <a class="btn btn-primary" href="#trial">جرّب مجانًا 14 يوم</a>
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-head"><b>القائمة</b><button class="menu-close" id="menuCloseBtn" type="button" aria-label="إغلاق القائمة">✕</button></div>
+    <a href="#features">المميزات</a><a href="#dashboard">لوحة التحكم</a><a href="#pricing">الأسعار</a><a href="#testimonials">آراء العملاء</a><a href="#faq">الأسئلة الشائعة</a><a href="#trial" class="btn btn-primary">جرّب مجانًا 14 يوم</a>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-badge reveal"><span class="pulse-dot" aria-hidden="true"></span> أكثر من 850 جيم ونادٍ في مصر بيستخدموا جيم برو</p>
+      <h1 class="reveal">نظام واحد<br>يدير <span class="highlight">جيمك كله</span></h1>
+      <p class="hero-sub reveal">من أول تسجيل العضو ودخوله بالـ QR، لحد الاشتراكات والمدفوعات والتقارير — كل حاجة في مكان واحد، من موبايلك، ومن غير دفاتر ولا إكسل ولا وجع دماغ.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary btn-lg" href="#trial">ابدأ تجربتك المجانية ←</a>
+        <a class="btn btn-ghost btn-lg" href="#dashboard">شوف اللوحة الحية</a>
+      </div>
+      <p class="hero-note reveal">✓ 14 يوم مجانًا &nbsp;•&nbsp; ✓ بدون بطاقة بنكية &nbsp;•&nbsp; ✓ إعداد في 10 دقائق</p>
+
+      <div class="hero-stats reveal" role="group" aria-label="أرقام جيم برو">
+        <div class="stat"><strong><span class="counter" data-target="850" data-suffix="+">0</span></strong><span>جيم ونادٍ</span></div>
+        <div class="stat"><strong><span class="counter" data-target="120" data-suffix="K+">0</span></strong><span>عضو نشط</span></div>
+        <div class="stat"><strong><span class="counter" data-target="98" data-suffix="%">0</span></strong><span>نسبة التجديد</span></div>
+        <div class="stat"><strong><span class="counter" data-target="42" data-suffix="M">0</span></strong><span>جنيه إيرادات مُدارة</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" aria-label="معاينة لوحة تحكم جيم برو">
+      <div class="phone-card">
+        <div class="phone-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b>لوحة تحكم جيم برو — اليوم</b></div>
+        <div class="phone-kpis">
+          <div><small>إيراد اليوم</small><strong>18,450 ج</strong><em class="up">▲ 24%</em></div>
+          <div><small>حضور اليوم</small><strong>312 عضو</strong><em class="up">▲ 12%</em></div>
+          <div><small>اشتراكات تنتهي</small><strong>27 عضو</strong><em class="warn">تنبيه واتساب ✓</em></div>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <div style="--h:38%"></div><div style="--h:62%"></div><div style="--h:48%"></div><div style="--h:78%"></div><div style="--h:55%"></div><div style="--h:92%"></div><div style="--h:70%"></div><div style="--h:100%"></div>
+        </div>
+        <p class="bars-caption">حضور الأسبوع — السبت للأربعاء الأعلى</p>
+        <div class="checkin"><span class="avatar">أ</span><div><b>أحمد محمد</b><small>دخل الآن • QR • فرع مدينة نصر</small></div><span class="check-badge">✓ دخول</span></div>
+        <div class="checkin"><span class="avatar">س</span><div><b>سارة علي</b><small>منذ 4 دقائق • بصمة • فرع المعادي</small></div><span class="check-badge">✓ دخول</span></div>
+      </div>
+      <div class="chip chip-1 float">💳 اشتراك اتجدد الآن — 1,200 ج</div>
+      <div class="chip chip-2 float float-delay">📲 واتساب: فكّر عميلك بالتجديد</div>
+      <div class="chip chip-3 float">🏋️ 3 مدربين شغالين دلوقتي</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>إدارة الأعضاء</span><i>✦</i><span>اشتراكات ومدفوعات</span><i>✦</i><span>حضور بالـ QR والبصمة</span><i>✦</i><span>تقارير وإيرادات</span><i>✦</i><span>تطبيق الأعضاء</span><i>✦</i><span>إشعارات واتساب</span><i>✦</i><span>فروع متعددة</span><i>✦</i><span>مدربين وجداول</span><i>✦</i>
+  <span>إدارة الأعضاء</span><i>✦</i><span>اشتراكات ومدفوعات</span><i>✦</i><span>حضور بالـ QR والبصمة</span><i>✦</i><span>تقارير وإيرادات</span><i>✦</i><span>تطبيق الأعضاء</span><i>✦</i><span>إشعارات واتساب</span><i>✦</i><span>فروع متعددة</span><i>✦</i><span>مدربين وجداول</span><i>✦</i>
+</div></div>
+
+<!-- ===== TRUST ===== -->
+<section class="trust container reveal">
+  <p>موثوق من أقوى الجيمات والأندية في مصر</p>
+  <div class="trust-logos">
+    <span>IRON GYM</span><span>فيتنس هاوس</span><span>Power House</span><span>نادي النخبة</span><span>BEAST FITNESS</span><span>أكاديمية الأبطال</span>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section container" id="features">
+  <div class="section-head reveal">
+    <p class="eyebrow">ليه جيم برو؟</p>
+    <h2>كل اللي جيمك محتاجه،<br>في نظام واحد سريع وبسيط</h2>
+    <p class="section-sub">وفّر وقت موظفين الاستقبال، قلّل الأخطاء، وخلّي فلوسك وتقاريرك واضحة كل يوم.</p>
+  </div>
+  <div class="features-grid">
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><h3>إدارة الأعضاء</h3><p>ملف كامل لكل عضو: بياناته، صوره، اشتراكه، حضوره، وقياسات جسمه — وبحث سريع في ثانية واحدة.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><h3>الاشتراكات والمدفوعات</h3><p>باقات مرنة، خصومات، تقسيط، ودفع كاش أو أونلاين. النظام يفكّرك بالتجديد قبل ما الاشتراك يخلص.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h7v7h-7zM17 17h.01"/></svg></div><h3>الحضور بالـ QR والبصمة</h3><p>العضو يدخل بالـ QR من موبايله أو بالبصمة — والدخول يتسجل لحظيًا، ومن غير زحمة على الباب.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>المدربين والجداول</h3><p>جداول حصص، مواعيد مدربين، وبرامج تدريب لكل عضو — والمدرب يشوف جدوله من موبايله.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M6 16v-6M11 16V8M16 16v-9M21 16V4"/></svg></div><h3>التقارير والإيرادات</h3><p>اعرف إيرادك اليومي والشهري، أكتر باقة بتتباع، ونسبة التجديد — بتقارير جاهزة للتحميل.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>تطبيق الأعضاء</h3><p>العضو يشوف اشتراكه وجدوله وحضوره، ويحجز حصصه من موبايله — باسم جيمك وشعارك.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-4.5-7.8L21 3l-1 5 1 4z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></div><h3>إشعارات واتساب</h3><p>رسائل تلقائية على واتساب: تذكير بالتجديد، ترحيب بالأعضاء الجدد، وعروض — من غير مجهود.</p></article>
+    <article class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div><h3>فروع متعددة</h3><p>عندك فرعين أو عشرة؟ تابع كل الفروع من لوحة واحدة، وقارن أداء كل فرع في ثواني.</p></article>
+  </div>
+</section>
+
+<!-- ===== LIVE DASHBOARD ===== -->
+<section class="section dashboard-section" id="dashboard">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">جرّب بنفسك</p>
+      <h2>لوحة تحكم حية — دوس وجرب</h2>
+      <p class="section-sub">دي نسخة تجريبية من اللوحة الحقيقية. بدّل بين التبويبات، ابحث عن عضو، وشوف الرسم البياني بيتغير.</p>
+    </div>
+
+    <div class="dashboard reveal">
+      <div class="dash-top">
+        <div><b>لوحة تحكم جيم برو</b><small>فرع مدينة نصر • اليوم</small></div>
+        <span class="live-pill"><span class="pulse-dot"></span> مباشر الآن</span>
+      </div>
+
+      <div class="dash-kpis">
+        <div class="kpi"><small>أعضاء نشطون</small><strong>1,284</strong><em class="up">▲ 8.2%</em></div>
+        <div class="kpi"><small>إيراد الشهر</small><strong>486,200 ج</strong><em class="up">▲ 18.4%</em></div>
+        <div class="kpi"><small>حضور اليوم</small><strong>312</strong><em class="up">▲ 12%</em></div>
+        <div class="kpi"><small>تجديد هذا الأسبوع</small><strong>96%</strong><em class="up">▲ 3%</em></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="أقسام اللوحة">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="members">الأعضاء</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="subs">الاشتراكات</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="attendance">الحضور</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="revenue">الإيرادات</button>
+      </div>
+
+      <div class="dash-body">
+        <div class="dash-chart-wrap">
+          <div class="chart-head"><b id="chartTitle">الأعضاء الجدد — آخر 7 أيام</b><span id="chartValue">+184 عضو هذا الأسبوع</span></div>
+          <canvas id="dashChart" width="640" height="260" aria-label="رسم بياني للأداء" role="img"></canvas>
+          <div class="chart-legend"><span><i class="lg-volt"></i> هذا الأسبوع</span><span><i class="lg-grey"></i> الأسبوع الماضي</span></div>
+        </div>
+
+        <div class="dash-side">
+          <label class="search-label" for="memberSearch">ابحث عن عضو</label>
+          <input id="memberSearch" type="search" placeholder="مثال: أحمد، سارة، 0100…" autocomplete="off">
+          <ul class="member-list" id="memberList"></ul>
+          <p class="member-count" id="memberCount" aria-live="polite"></p>
+          <p class="dash-note">💡 جرّب تكتب «سارة» أو «منتهي» أو «ذهبي» — الفلترة شغالة فورًا.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section container" id="pricing">
+  <div class="section-head reveal">
+    <p class="eyebrow">الأسعار — بالجنيه المصري</p>
+    <h2>سعر واضح، من غير مفاجآت</h2>
+    <p class="section-sub">ابدأ مجانًا 14 يوم، وبعدها اختار الباقة المناسبة لحجم جيمك.</p>
+    <div class="billing-toggle" role="group" aria-label="نوع الدفع">
+      <button id="monthlyBtn" class="toggle-btn active" aria-pressed="true">شهري</button>
+      <button id="yearlyBtn" class="toggle-btn" aria-pressed="false">سنوي <span class="save-badge">وفّر شهرين 🎉</span></button>
+    </div>
+  </div>
+
+  <div class="pricing-grid">
+    <article class="price-card reveal">
+      <h3>البداية</h3><p class="plan-desc">للجيمات الصغيرة اللي بتبدأ</p>
+      <p class="price"><span class="amount" data-monthly="499" data-yearly="415">499</span> <span>ج / شهر</span></p>
+      <p class="price-note" data-monthly-note="تُدفع شهريًا" data-yearly-note="4,980 ج سنويًا بدل 5,988 ج">تُدفع شهريًا</p>
+      <ul><li>✓ حتى 200 عضو</li><li>✓ إدارة الأعضاء والاشتراكات</li><li>✓ حضور بالـ QR</li><li>✓ تقارير أساسية</li><li>✓ دعم بالعربي</li></ul>
+      <a class="btn btn-ghost btn-block" href="#trial">ابدأ مجانًا</a>
+    </article>
+
+    <article class="price-card popular reveal">
+      <span class="popular-tag">الأكثر طلبًا ⭐</span>
+      <h3>الاحترافية</h3><p class="plan-desc">للجيمات اللي بتكبر وعايزة كل حاجة</p>
+      <p class="price"><span class="amount" data-monthly="999" data-yearly="832">999</span> <span>ج / شهر</span></p>
+      <p class="price-note" data-monthly-note="تُدفع شهريًا" data-yearly-note="9,990 ج سنويًا بدل 11,988 ج">تُدفع شهريًا</p>
+      <ul><li>✓ أعضاء غير محدودين</li><li>✓ كل مميزات البداية +</li><li>✓ حضور بالبصمة + واتساب تلقائي</li><li>✓ تطبيق الأعضاء باسم جيمك</li><li>✓ تقارير متقدمة وفروع متعددة</li><li>✓ دعم أولوية 24/7</li></ul>
+      <a class="btn btn-primary btn-block" href="#trial">ابدأ مجانًا</a>
+    </article>
+
+    <article class="price-card reveal">
+      <h3>المؤسسات</h3><p class="plan-desc">لسلاسل الجيمات والأندية الكبيرة</p>
+      <p class="price"><span class="amount">حسب الطلب</span></p>
+      <p class="price-note">عرض سعر مخصص لاحتياجك</p>
+      <ul><li>✓ فروع غير محدودة</li><li>✓ مدير حساب مخصص</li><li>✓ ربط مع أنظمتك الحالية</li><li>✓ تدريب لفريقك كامل</li><li>✓ اتفاقية مستوى خدمة SLA</li></ul>
+      <a class="btn btn-ghost btn-block" href="#trial">اطلب عرض سعر</a>
+    </article>
+  </div>
+  <p class="pricing-foot reveal">كل الباقات تشمل: تحديثات مجانية • نسخ احتياطي يومي • إلغاء في أي وقت — من غير أي رسوم خفية.</p>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal"><p class="eyebrow">قالوا عن جيم برو</p><h2>أصحاب جيمات زيّك،<br>وفّروا وقت وفلوس</h2></div>
+    <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="آراء العملاء">
+      <div class="slides" id="slides">
+        <figure class="slide active"><blockquote>«كنت بضيع ساعات كل يوم في الدفاتر والإكسل. مع جيم برو، الاشتراكات والتجديد بيتعملوا لوحدهم، وإيرادي زاد 30% في 3 شهور.»</blockquote><figcaption><span class="avatar">ك</span><div><b>كابتن كريم حسن</b><small>Iron Gym — مدينة نصر • ★★★★★</small></div></figcaption></figure>
+        <figure class="slide"><blockquote>«رسائل الواتساب التلقائية رجّعت لنا أعضاء كتير كانوا نسيوا يجددوا. أحسن استثمار عملته للجيم.»</blockquote><figcaption><span class="avatar">م</span><div><b>م. منى عبد الله</b><small>فيتنس هاوس — المعادي • ★★★★★</small></div></figcaption></figure>
+        <figure class="slide"><blockquote>«عندي 3 فروع، وكنت بتابعهم بالتليفون. دلوقتي بشوف كل فرع من موبايلي، وأعرف مين بيحقق ومين محتاج متابعة.»</blockquote><figcaption><span class="avatar">ع</span><div><b>أ. عمر الشريف</b><small>Power House — الجيزة • ★★★★★</small></div></figcaption></figure>
+      </div>
+      <div class="slider-controls">
+        <button id="prevSlide" aria-label="الرأي السابق">‹</button>
+        <div class="dots" id="dots" role="tablist" aria-label="اختر رأيًا"></div>
+        <button id="nextSlide" aria-label="الرأي التالي">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section container" id="faq">
+  <div class="section-head reveal"><p class="eyebrow">عندك سؤال؟</p><h2>الأسئلة الشائعة</h2></div>
+  <div class="faq reveal">
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل التجربة المجانية محتاجة بطاقة بنكية؟<span>+</span></button><div class="faq-a" hidden><p>لا خالص. سجّل بإيميلك ورقم موبايلك، واستخدم كل مميزات باقة الاحترافية 14 يوم كاملين. لو معجبتكش، حسابك بيتقفل لوحده من غير أي خصم.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">عندي بيانات أعضاء في إكسل، أقدر أنقلها؟<span>+</span></button><div class="faq-a" hidden><p>أيوه، بننقل بياناتك من إكسل أو أي نظام تاني مجانًا، وفريقنا بيساعدك في أول إعداد — وغالبًا بتخلص في نفس اليوم.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل النظام بيشتغل مع جهاز البصمة اللي عندي؟<span>+</span></button><div class="faq-a" hidden><p>بندعم معظم أجهزة البصمة والـ QR الشائعة في مصر، وفريق الدعم بيظبط الربط معاك خطوة بخطوة. لو جهازك مش مدعوم، بنقولك البديل المناسب قبل ما تدفع أي حاجة.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل بياناتي وأعضاء جيمي آمنة؟<span>+</span></button><div class="faq-a" hidden><p>بياناتك محفوظة ومشفرة، مع نسخ احتياطي يومي، وصلاحيات لكل موظف — يعني موظف الاستقبال يشوف اللي يخصه بس، وإنت بس اللي تشوف الإيرادات.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">أقدر ألغي في أي وقت؟<span>+</span></button><div class="faq-a" hidden><p>أيوه، مفيش عقود طويلة إجبارية. تقدر تلغي من لوحتك في أي وقت، وبياناتك بتفضل متاحة للتصدير 30 يوم بعد الإلغاء.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false">هل فيه تدريب لفريقي؟<span>+</span></button><div class="faq-a" hidden><p>أيوه — جلسة تدريب أونلاين مجانية لكل باقة، وفيديوهات شرح بالعربي، ودعم بالعربي على واتساب وتليفون 7 أيام في الأسبوع.</p></div></div>
+  </div>
+</section>
+
+<!-- ===== TRIAL / CTA ===== -->
+<section class="section container" id="trial">
+  <div class="cta-box reveal">
+    <div class="cta-copy">
+      <h2>جرّب جيم برو مجانًا 14 يوم</h2>
+      <p>املأ البيانات، وهنبعتلك رابط حسابك وخطوات الإعداد في أقل من 5 دقائق. من غير بطاقة بنكية، ومن غير التزام.</p>
+      <ul class="cta-list"><li>✓ كل مميزات الاحترافية</li><li>✓ نقل بياناتك مجانًا</li><li>✓ دعم عربي سريع</li></ul>
+    </div>
+    <form id="trialForm" class="trial-form" novalidate>
+      <label>اسم الجيم / النادي<input name="gymName" type="text" placeholder="مثال: Iron Gym" required minlength="2"></label>
+      <label>اسمك<input name="ownerName" type="text" placeholder="مثال: أحمد محمد" required minlength="2"></label>
+      <label>رقم الموبايل (واتساب)<input name="phone" type="tel" placeholder="01xxxxxxxxx" required></label>
+      <label>البريد الإلكتروني<input name="email" type="email" placeholder="name@gym.com" required></label>
+      <label>عدد الأعضاء التقريبي
+        <select name="size"><option>أقل من 200 عضو</option><option selected>200 – 500 عضو</option><option>500 – 1000 عضو</option><option>أكثر من 1000 عضو / فروع متعددة</option></select>
+      </label>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">ابدأ تجربتي المجانية ←</button>
+      <p class="form-note">بالضغط على الزر، أنت توافق على شروط الاستخدام وسياسة الخصوصية.</p>
+      <div class="form-success" id="formSuccess" role="status" hidden>
+        <strong>🎉 تمام يا بطل! طلبك وصل.</strong>
+        <p id="successText">هنبعتلك رابط حسابك على واتساب وإيميلك خلال دقائق.</p>
+        <button type="button" class="btn btn-ghost" id="resetForm">تسجيل جيم تاني</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><a href="#top" class="logo"><span class="logo-mark">G</span><span class="logo-text">جيم <b>برو</b><small>GYM PRO</small></span></a><p>نظام إدارة الجيمات والأندية الرياضية في مصر — صُمم لأصحاب الجيمات، مش للمحاسبين.</p></div>
+    <div><h4>المنتج</h4><a href="#features">المميزات</a><a href="#pricing">الأسعار</a><a href="#dashboard">لوحة التحكم</a><a href="#trial">تجربة مجانية</a></div>
+    <div><h4>الدعم</h4><a href="#faq">الأسئلة الشائعة</a><a href="#trial">تواصل معنا</a><a href="#trial">اطلب عرض توضيحي</a></div>
+    <div><h4>تواصل</h4><p>القاهرة، مصر<br>دعم واتساب: 7 أيام في الأسبوع<br>hello@gympro.eg</p></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 جيم برو — GYM PRO. جميع الحقوق محفوظة.</span><span>صُنع بحب في مصر 🇪🇬</span></div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
